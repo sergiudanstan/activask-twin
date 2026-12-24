@@ -17,7 +17,24 @@ number below was computed from the built logic (`runBatch`, `epsSweep`, `kSweep`
 shown beside the paper's measurement. A line-by-line inventory is in
 [docs/FIDELITY.md](docs/FIDELITY.md).
 
-Live page: https://sergiudanstan.github.io/activask-twin/
+**[Launch the interactive twin](https://sergiudanstan.github.io/activask-twin/)** · [Release history](https://github.com/sergiudanstan/activask-twin/releases) · [Fidelity inventory](docs/FIDELITY.md) · [Model specification](docs/SPEC.md)
+
+> Research and teaching simulation. Perception, language-model proposals and physical grasp contacts are modeled, not measured on a deployed robot. Results do not certify safe physical operation, reproduce a hardware experiment or establish independent experimental validity.
+
+## Clarification loop
+
+```mermaid
+flowchart TD
+  A[Ambiguous object request] --> B[Simulated candidate set]
+  B --> C{Unique candidate?}
+  C -->|No| D[Select a clarification question]
+  D --> E[User answer]
+  E --> F[Update candidate set]
+  F --> C
+  C -->|Yes| G[Simulated grasp]
+```
+
+The diagram is a simplified conceptual overview; the detailed policy, limits and failure cases are documented in the model specification. This repository distinguishes paper measurements, calibrated simulation parameters and out-of-sample simulation results.
 
 ## What the twin shows
 
